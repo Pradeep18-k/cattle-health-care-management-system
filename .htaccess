@@ -1,0 +1,29 @@
+# Apache/WAMP front-controller rules for CattleCare.
+#
+# Direct PHP file URLs such as /cattlev2/login.php or
+# /cattlev2/farmer/dashboard.php are blocked. Only index.php may be opened
+# directly; it decides which internal file to load.
+
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+# Deny direct browser access to every PHP file except the front controller.
+RewriteCond %{THE_REQUEST} \s/+(.*/)?(?!index\.php[?\s])[^?\s]+\.php[?\s] [NC]
+RewriteRule ^ - [F,L]
+
+# Do not expose backup/source-style files through the browser.
+<FilesMatch "\.(bak|dist|env|ini|log|sql|txt)$">
+    Require all denied
+</FilesMatch>
+
+# Internal folders are for PHP includes only. Assets and CSS remain public.
+RewriteRule ^(admin|farmer|includes|PHPMailer|vet)(/|$) - [F,L]
+
+# Keep existing static assets accessible.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Any other non-file URL reaches the front controller.
+RewriteRule ^ index.php [QSA,L]

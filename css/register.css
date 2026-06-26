@@ -1,0 +1,433 @@
+/* ── register.css ── */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at top left, #ffffff 0%, #a8d5a2 40%, #4caf50 100%);
+    padding: 30px 16px;
+}
+
+/* ── Outer Card ── */
+.register-card {
+    display: flex;
+    width: 860px;
+    max-width: 98vw;
+    min-height: 520px;
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Left: Image Panel ── */
+.image-panel {
+    width: 300px;
+    flex-shrink: 0;
+    background: #f5f9f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 40% 40%, #e8f5e9 0%, #f5f9f0 70%);
+}
+
+.image-panel img {
+    width: 100%;
+    max-width: 240px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.12));
+}
+
+.image-panel .tagline {
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #4a7c50;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.image-panel .tagline strong {
+    display: block;
+    font-size: 1rem;
+    color: #1e5c23;
+    margin-bottom: 4px;
+}
+
+/* ── Right: Form Panel ── */
+.form-panel {
+    flex: 1;
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.form-panel h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #1e5c23;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.form-panel .subtitle {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #9dbf9a;
+    margin-bottom: 24px;
+}
+
+/* Two-column grid for fields */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-row.single {
+    grid-template-columns: 1fr;
+}
+
+.input-group {
+    margin-bottom: 12px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #4a7c50;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 5px;
+    padding-left: 6px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px 18px;
+    background: #f0f7ee;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+    color: #333;
+    outline: none;
+    transition: box-shadow 0.2s, background 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.input-group input::placeholder {
+    color: #9dbf9a;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    background: #e6f4e3;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+.password-field {
+    position: relative;
+}
+
+.input-group .password-field input {
+    padding-right: 52px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #4a7c50;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.2s, color 0.2s;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    background: rgba(76, 175, 80, 0.12);
+    color: #1e5c23;
+    outline: none;
+}
+
+.password-icon {
+    width: 18px;
+    height: 18px;
+    line-height: 0;
+}
+
+.password-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.password-icon-hide {
+    display: none;
+}
+
+.password-toggle.is-visible .password-icon-show {
+    display: none;
+}
+
+.password-toggle.is-visible .password-icon-hide {
+    display: block;
+}
+
+.password-toggle:empty::before,
+.password-toggle:empty::after {
+    content: '';
+    position: absolute;
+    display: block;
+}
+
+.password-toggle:empty::before {
+    width: 18px;
+    height: 12px;
+    border: 1.8px solid currentColor;
+    border-radius: 50%;
+}
+
+.password-toggle:empty::after {
+    width: 5px;
+    height: 5px;
+    border: 1.8px solid currentColor;
+    border-radius: 50%;
+}
+
+.captcha-group {
+    margin-bottom: 16px;
+}
+
+.captcha-group label {
+    display: block;
+    margin: 0 0 8px 6px;
+    color: #4a7c50;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.captcha-challenge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.captcha-code {
+    min-width: 84px;
+    padding: 12px 16px;
+    border-radius: 50px;
+    background: #dff0dc;
+    color: #1e5c23;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 2px;
+    user-select: none;
+}
+
+.captcha-refresh {
+    padding: 12px 14px;
+    border: none;
+    border-radius: 50px;
+    background: #2d6a35;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s, transform 0.15s;
+}
+
+.captcha-refresh:hover {
+    background: #1e5c23;
+    transform: translateY(-1px);
+}
+
+.captcha-refresh:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+    transform: none;
+}
+
+.captcha-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 20px;
+    background: #f0f7ee;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.93rem;
+    color: #333;
+    outline: none;
+    transition: box-shadow 0.2s, background 0.2s;
+}
+
+.captcha-row input::placeholder {
+    color: #9dbf9a;
+}
+
+.captcha-row input:focus {
+    background: #e6f4e3;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+/* Select arrow */
+.select-wrap {
+    position: relative;
+}
+
+.select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4a7c50;
+    pointer-events: none;
+    font-size: 0.85rem;
+}
+
+/* Extra fields (clinic / farm address) */
+.extra-field {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.extra-field.visible {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Register Button */
+.btn-register {
+    width: 100%;
+    padding: 13px;
+    background: #2d6a35;
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    margin-top: 6px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(45, 106, 53, 0.35);
+}
+
+.btn-register:hover {
+    background: #1e5c23;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(45, 106, 53, 0.45);
+}
+
+.btn-register:active {
+    transform: translateY(0);
+}
+
+/* Login link */
+.login-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.83rem;
+    color: #666;
+}
+
+.login-link a {
+    color: #3a8a44;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    color: #1e5c23;
+    text-decoration: underline;
+}
+
+/* Alerts */
+.alert {
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.alert-danger {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.alert-success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+    .image-panel { display: none; }
+    .register-card { width: 98vw; }
+    .form-panel { padding: 32px 22px; }
+    .form-row { grid-template-columns: 1fr; }
+    .captcha-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .captcha-challenge {
+        justify-content: space-between;
+    }
+}

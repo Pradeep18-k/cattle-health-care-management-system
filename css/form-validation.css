@@ -1,0 +1,47 @@
+.input-group,
+.form-group {
+    position: relative;
+}
+
+.field-feedback {
+    display: none;
+    margin-top: 6px;
+    font-size: 0.76rem;
+    line-height: 1.4;
+}
+
+.input-group.is-valid .field-feedback,
+.form-group.is-valid .field-feedback {
+    color: #166534;
+}
+
+.input-group.is-invalid .field-feedback,
+.form-group.is-invalid .field-feedback {
+    color: #b91c1c;
+}
+
+.input-group.is-checking .field-feedback,
+.form-group.is-checking .field-feedback {
+    color: #1d4ed8;
+}
+
+.input-group.is-valid input,
+.input-group.is-valid select,
+.form-group.is-valid input,
+.form-group.is-valid select {
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.14);
+}
+
+.input-group.is-invalid input,
+.input-group.is-invalid select,
+.form-group.is-invalid input,
+.form-group.is-invalid select {
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+}
+
+.input-group.is-checking input,
+.input-group.is-checking select,
+.form-group.is-checking input,
+.form-group.is-checking select {
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
